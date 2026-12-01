@@ -30,6 +30,9 @@ RUN pnpm run typecheck && pnpm run build
 FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS production
 
 RUN apk add --no-cache curl
+# CVE-2026-124709: the pinned base ships openssl 3.5.9-r0 (fixed in 3.5.9-r2).
+# Remove this line once the pinned base digest includes the fix.
+RUN apk upgrade --no-cache libcrypto3 libssl3
 ENV NODE_ENV=production
 ENV PORT=8080
 
