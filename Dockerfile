@@ -1,5 +1,5 @@
 # ---------- Builder ----------
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS builder
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS builder
 
 # Railway injects environment variables at build time
 # Declare them with ARG to make them available in the build.
@@ -27,7 +27,7 @@ ENV TOGETHER_MODEL=$TOGETHER_MODEL
 RUN pnpm run typecheck && pnpm run build
 
 # ---------- Production ----------
-FROM node:26.13.1-alpine3.24@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS production
+FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS production
 
 RUN apk add --no-cache curl
 # CVE-2026-124709 / CVE-2026-107494: the pinned base ships openssl 3.5.9-r0
