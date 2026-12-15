@@ -30,9 +30,14 @@ RUN pnpm run typecheck && pnpm run build
 FROM node:26.14.0-alpine3.24@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS production
 
 RUN apk add --no-cache curl
-# CVE-2026-124709: the pinned base ships openssl 3.5.9-r0 (fixed in 3.5.9-r2).
+# CVE-2026-124709 / CVE-2026-107494: the pinned base ships openssl 3.5.9-r0
+# (fixed in 3.5.9-r2 and 3.5.10-r0 respectively).
 # Remove this line once the pinned base digest includes the fix.
 RUN apk upgrade --no-cache libcrypto3 libssl3
+# CVE-2026-140044: the pinned base ships busybox 1.37.0-r31 (fixed in 1.37.0-r32);
+# busybox-binsh and ssl_client are built from the same source package.
+# Remove this line once the pinned base digest includes the fix.
+RUN apk upgrade --no-cache busybox busybox-binsh ssl_client
 ENV NODE_ENV=production
 ENV PORT=8080
 
